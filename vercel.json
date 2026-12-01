@@ -1,26 +1,22 @@
 {
-  "cleanUrls": true,
-  "rewrites": [
-    { "source": "/api/extract.php", "destination": "/api/extract" },
-    { "source": "/api/feedback.php", "destination": "/api/feedback" },
-    { "source": "/api/admin/feedback", "destination": "/api/feedback" },
-    { "source": "/api/download.php", "destination": "/api/download" },
-    { "source": "/api/image_proxy.php", "destination": "/api/image_proxy" },
-    { "source": "/story-viewer", "destination": "/story-viewer.html" },
-    { "source": "/posts-viewer", "destination": "/posts-viewer.html" },
-    { "source": "/profile-viewer", "destination": "/profile-viewer.html" },
-    { "source": "/reels-downloader", "destination": "/reels-downloader.html" },
-    { "source": "/hashtag-generator", "destination": "/hashtag-generator.html" },
-    { "source": "/pricing", "destination": "/pricing.html" },
-    { "source": "/faq", "destination": "/faq.html" },
-    { "source": "/about.php", "destination": "/about.html" },
-    { "source": "/contact.php", "destination": "/contact.html" },
-    { "source": "/disclaimer.php", "destination": "/disclaimer.html" },
-    { "source": "/index.php", "destination": "/index.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/disclaimer", "destination": "/disclaimer.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "routes": [
+    {
+      "src": "^/.*$",
+      "headers": {
+        "Cache-Control": "no-store, no-cache, must-revalidate",
+        "X-Robots-Tag": "noindex, nofollow",
+        "X-Content-Type-Options": "nosniff"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/(?!index\\.html$).*$",
+      "dest": "/index.html"
+    }
   ]
 }
